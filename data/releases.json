@@ -499,8 +499,8 @@
       "manufacturer": "Topps",
       "sport": "Baseball",
       "format": "Hobby Box",
-      "releaseDate": "2026-12-12",
-      "description": "Retro-styled baseball release reviving classic Topps designs."
+      "description": "Retro-styled baseball release reviving classic Topps designs.",
+      "dateTbd": true
     },
     {
       "id": "2026-topps-heritage-high-number-baseball",
@@ -508,8 +508,8 @@
       "manufacturer": "Topps",
       "sport": "Baseball",
       "format": "Hobby Box",
-      "releaseDate": "2026-12-17",
-      "description": "High-number update to the vintage-styled Heritage baseball set."
+      "description": "High-number update to the vintage-styled Heritage baseball set.",
+      "dateTbd": true
     },
     {
       "id": "2026-topps-triple-threads-baseball",
@@ -835,8 +835,8 @@
       "manufacturer": "Topps",
       "sport": "Baseball",
       "format": "Delight Box",
-      "releaseDate": "2026-12-10",
-      "description": "Case-breaker-oriented Delight configuration of Topps Chrome Update Series Baseball with additional refractor and numbered parallel hits per box."
+      "description": "Case-breaker-oriented Delight configuration of Topps Chrome Update Series Baseball with additional refractor and numbered parallel hits per box.",
+      "dateTbd": true
     },
     {
       "id": "2026-27-topps-holiday-basketball-countdown-calendar",
