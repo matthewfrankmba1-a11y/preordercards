@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-11-02",
+  "lastUpdated": "2026-12-03",
   "sourceNote": "Compiled from public release-date trackers (Beckett, Waxstat, Sports Collectors Daily, Topps.com, paniniamerica.net). Topps and other manufacturers can change dates with little notice \u2014 always confirm on Topps.com before buying.",
   "releases": [
     {
@@ -436,7 +436,7 @@
       "manufacturer": "Topps",
       "sport": "Baseball",
       "format": "Hobby Box",
-      "releaseDate": "2026-11-02",
+      "releaseDate": "2026-12-09",
       "description": "Chrome-finish continuation of Update Series covering late-season call-ups, trades, and postseason storylines."
     },
     {
@@ -445,7 +445,7 @@
       "manufacturer": "Topps",
       "sport": "Baseball",
       "format": "Jumbo Box",
-      "releaseDate": "2026-11-02",
+      "releaseDate": "2026-12-09",
       "description": "Jumbo configuration of Topps Chrome Update Series Baseball with additional cards per box."
     },
     {
@@ -482,7 +482,7 @@
       "sport": "Baseball",
       "format": "Hobby Box",
       "description": "Photography-forward baseball release known for chrome and rainbow foil parallels.",
-      "dateTbd": true
+      "releaseDate": "2026-12-14"
     },
     {
       "id": "2026-topps-gilded-collection-baseball",
@@ -563,7 +563,7 @@
       "manufacturer": "Topps",
       "sport": "Baseball",
       "format": "Hobby Box",
-      "releaseDate": "2027-01-14",
+      "releaseDate": "2026-12-15",
       "description": "Draft-class prospect release under the Bowman brand."
     },
     {
@@ -1298,7 +1298,7 @@
       "manufacturer": "Topps",
       "sport": "Football",
       "format": "Hobby Box",
-      "releaseDate": "2026-11-02",
+      "releaseDate": "2026-12-04",
       "description": "Autograph-focused college football release in the Bowman University line."
     },
     {
@@ -1316,7 +1316,7 @@
       "manufacturer": "Topps",
       "sport": "Football",
       "format": "Hobby Box",
-      "releaseDate": "2026-11-09",
+      "releaseDate": "2026-12-17",
       "description": "Photography-driven football release in the Stadium Club line."
     },
     {
@@ -1325,7 +1325,7 @@
       "manufacturer": "Topps",
       "sport": "Basketball",
       "format": "Hobby Box",
-      "releaseDate": "2026-11-10",
+      "releaseDate": "2026-12-10",
       "description": "Topps Hoops basketball release for the 2026-27 season."
     },
     {
@@ -1370,7 +1370,7 @@
       "manufacturer": "Topps",
       "sport": "Baseball",
       "format": "Hobby Box",
-      "releaseDate": "2026-11-13",
+      "releaseDate": "2026-12-07",
       "description": "Modern release built on the vintage T205 gold-border design."
     },
     {
@@ -1381,6 +1381,87 @@
       "format": "Hobby Box",
       "releaseDate": "2026-11-17",
       "description": "Tennis release in Topps' Triumphant line."
+    },
+    {
+      "id": "2026-topps-royalty-wwe",
+      "title": "2026 Topps Royalty WWE",
+      "manufacturer": "Topps",
+      "sport": "Entertainment",
+      "format": "Hobby Box",
+      "releaseDate": "2026-12-04",
+      "description": "Premium WWE release under the Topps Royalty brand."
+    },
+    {
+      "id": "2026-topps-museum-collection-world-baseball-classic",
+      "title": "2026 Topps Museum Collection World Baseball Classic",
+      "manufacturer": "Topps",
+      "sport": "Baseball",
+      "format": "Hobby Box",
+      "releaseDate": "2026-12-07",
+      "description": "Museum Collection edition covering the World Baseball Classic."
+    },
+    {
+      "id": "2026-topps-official-club-collector-tins",
+      "title": "2026 Topps Official Club Collector Tins",
+      "manufacturer": "Topps",
+      "sport": "Multi-Sport",
+      "format": "Tin",
+      "releaseDate": "2026-12-07",
+      "description": "Collector tins released through the Topps Official Club."
+    },
+    {
+      "id": "2026-topps-carbon-formula-1",
+      "title": "2026 Topps Carbon Formula 1",
+      "manufacturer": "Topps",
+      "sport": "Racing",
+      "format": "Hobby Box",
+      "releaseDate": "2026-12-10",
+      "description": "Carbon-treatment Formula 1 release."
+    },
+    {
+      "id": "2025-26-topps-merlin-uefa-club-competitions",
+      "title": "2025/26 Topps Merlin UEFA Club Competitions",
+      "manufacturer": "Topps",
+      "sport": "Soccer",
+      "format": "Hobby Box",
+      "releaseDate": "2026-12-10",
+      "description": "Merlin-branded release covering the UEFA club competitions season."
+    },
+    {
+      "id": "2026-topps-chrome-football",
+      "title": "2026 Topps Chrome Football",
+      "manufacturer": "Topps",
+      "sport": "Football",
+      "format": "Hobby Box",
+      "releaseDate": "2026-12-16",
+      "description": "Chrome-format edition of the flagship football set."
+    },
+    {
+      "id": "2026-topps-black-and-white-baseball",
+      "title": "2026 Topps Black and White Baseball",
+      "manufacturer": "Topps",
+      "sport": "Baseball",
+      "format": "Hobby Box",
+      "releaseDate": "2026-12-16",
+      "description": "Black-and-white photography release built around on-card autographs."
+    },
+    {
+      "id": "2026-topps-chrome-marvel-studios",
+      "title": "2026 Topps Chrome Marvel Studios",
+      "manufacturer": "Topps",
+      "sport": "Entertainment",
+      "format": "Hobby Box",
+      "releaseDate": "2026-12-23",
+      "description": "Chrome-format release covering the Marvel Studios films."
+    },
+    {
+      "id": "2026-topps-composite-formula-1",
+      "title": "2026 Topps Composite Formula 1",
+      "manufacturer": "Topps",
+      "sport": "Racing",
+      "format": "Hobby Box",
+      "releaseDate": "2026-12-29",
+      "description": "Composite-treatment Formula 1 release."
     }
   ]
 }
