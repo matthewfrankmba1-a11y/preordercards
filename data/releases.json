@@ -554,8 +554,8 @@
       "manufacturer": "Topps",
       "sport": "Football",
       "format": "Hobby Box",
-      "releaseDate": "2026-12-31",
-      "description": "High-end Chrome football release with cosmic-themed parallels."
+      "description": "High-end Chrome football release with cosmic-themed parallels.",
+      "dateTbd": true
     },
     {
       "id": "2026-bowman-draft-baseball",
@@ -826,8 +826,8 @@
       "manufacturer": "Topps",
       "sport": "Basketball",
       "format": "Hobby Box",
-      "releaseDate": "2026-12-31",
-      "description": "New flagship Chrome basketball release for the 2026-27 NBA season, following the standalone Chrome Updates extension released earlier in 2026."
+      "description": "New flagship Chrome basketball release for the 2026-27 NBA season, following the standalone Chrome Updates extension released earlier in 2026.",
+      "dateTbd": true
     },
     {
       "id": "2026-topps-chrome-update-series-baseball-delight",
