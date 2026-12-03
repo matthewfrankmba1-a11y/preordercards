@@ -368,6 +368,22 @@ A separate, invite-key-gated marketplace for trusted sellers to list in-hand
 inventory (not tied to the curated release calendar), with buyers registering
 interest at a fixed price — no offers/negotiation.
 
+- **Clearing the marketplace**: the admin account's **Admin: All Listings**
+  section has a **Mark all N as sold** button. It flips every active
+  listing to `sold`, which is the status the public page filters on, so
+  the marketplace empties while the listings and every buyer-interest row
+  attached to them stay exactly where they are. Deliberately not the
+  per-listing **Remove**, which hard-deletes the listing *and* its
+  buyer-interest rows — people's contact details and the record of who was
+  interested.
+
+  Each run stamps its own `sold_batch` id, and the panel then offers to put
+  that batch back on sale. The id matters: batching on the timestamp
+  instead looked equivalent and wasn't, because `CURRENT_TIMESTAMP` is
+  second-granular, so a seller marking their own listing sold in the same
+  second was swept into the batch and put back on sale by the undo. Only
+  the bulk statement ever writes `sold_batch`.
+
 - **Invite keys**: run `node scripts/generate-seller-keys.js [count]` (defaults
   to 10) to mint new keys. Each key is single-use and doubles as that seller's
   permanent login identifier (paired with a password they set at signup) —

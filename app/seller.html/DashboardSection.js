@@ -208,6 +208,9 @@ export default function DashboardSection({ seller, onProfileSaved }) {
   const [myListingsError, setMyListingsError] = useState(false);
   const [adminListings, setAdminListings] = useState(null);
   const [adminListingsError, setAdminListingsError] = useState(false);
+  const [bulkState, setBulkState] = useState(null);
+  const [bulkBusy, setBulkBusy] = useState(false);
+  const [bulkMessage, setBulkMessage] = useState('');
 
   function loadMyListings() {
     fetch('/api/seller/listings')
@@ -217,6 +220,49 @@ export default function DashboardSection({ seller, onProfileSaved }) {
       })
       .then((data) => setMyListings(data.listings))
       .catch(() => setMyListingsError(true));
+  }
+
+  async function loadBulkState() {
+    try {
+      const res = await fetch('/api/seller/admin/listings/bulk-sold');
+      if (!res.ok) return;
+      setBulkState(await res.json());
+    } catch {
+      /* the per-listing controls still work without this panel */
+    }
+  }
+
+  // Both directions ask first: one clears the marketplace, the other puts
+  // stock back on sale, and neither should happen on a stray click.
+  async function runBulk(action) {
+    const confirmText =
+      action === 'restore'
+        ? `Put ${bulkState.restorable.count} listings back on sale?`
+        : `Mark all ${bulkState.activeCount} listings sold? The marketplace will show nothing for sale. Nothing is deleted and this can be undone.`;
+    if (!window.confirm(confirmText)) return;
+
+    setBulkBusy(true);
+    setBulkMessage('');
+    try {
+      const res = await fetch('/api/seller/admin/listings/bulk-sold', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        setBulkMessage(data.error || 'That did not work.');
+      } else {
+        setBulkMessage(
+          action === 'restore' ? `${data.restored} listings are back on sale.` : `${data.marked} listings marked sold.`
+        );
+        setBulkState({ activeCount: data.activeCount, restorable: data.restorable });
+        loadAdminListings();
+      }
+    } catch {
+      setBulkMessage('Network error. Try again.');
+    }
+    setBulkBusy(false);
   }
 
   function loadAdminListings() {
@@ -232,7 +278,10 @@ export default function DashboardSection({ seller, onProfileSaved }) {
   useEffect(() => {
     if (!seller.profileComplete) return;
     loadMyListings();
-    if (seller.isAdmin) loadAdminListings();
+    if (seller.isAdmin) {
+      loadAdminListings();
+      loadBulkState();
+    }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [seller.profileComplete]);
 
@@ -268,6 +317,37 @@ export default function DashboardSection({ seller, onProfileSaved }) {
         <section id="admin-section">
           <h3>Admin: All Listings</h3>
           <p className="card-desc">As the admin account, you can remove any seller&apos;s listing.</p>
+
+          {bulkState && (
+            <div className="card" style={{ padding: '0.9rem 1rem', marginBottom: '1rem' }}>
+              <p className="card-desc" style={{ margin: 0 }}>
+                <strong>{bulkState.activeCount}</strong>{' '}
+                {bulkState.activeCount === 1 ? 'listing is' : 'listings are'} for sale on the marketplace.
+              </p>
+              <p className="card-desc" style={{ margin: '0.35rem 0 0.75rem', fontSize: '0.8rem' }}>
+                Marking them all sold clears the public marketplace without deleting anything — the listings and
+                everyone who registered interest in them are kept, and this batch can be put back.
+              </p>
+              <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
+                <button
+                  type="button"
+                  className="notify-btn"
+                  disabled={bulkBusy || bulkState.activeCount === 0}
+                  onClick={() => runBulk('sell-all')}
+                >
+                  {bulkBusy ? 'Working…' : `Mark all ${bulkState.activeCount} as sold`}
+                </button>
+                {bulkState.restorable && (
+                  <button type="button" className="stock-toggle-btn" disabled={bulkBusy} onClick={() => runBulk('restore')}>
+                    Put back the {bulkState.restorable.count} marked sold on {bulkState.restorable.soldAt}
+                  </button>
+                )}
+              </div>
+              {bulkMessage && (
+                <p className="card-desc" style={{ margin: '0.6rem 0 0', fontWeight: 600 }}>{bulkMessage}</p>
+              )}
+            </div>
+          )}
           <div className="seller-listings">
             {adminListingsError && <p className="card-desc">Could not load listings.</p>}
             {adminListings && adminListings.length === 0 && <p className="card-desc">No listings exist yet.</p>}
